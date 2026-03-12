@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy 19th Birthday Salina 🎉</title>
+
+<style>
+body{
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+text-align:center;
+margin:0;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+margin-top:60px;
+background:white;
+padding:40px;
+border-radius:15px;
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+button{
+padding:12px 25px;
+font-size:18px;
+background:#ff4d6d;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+button:hover{
+background:#ff2d55;
+}
+
+#giftPage{display:none;}
+#giftButton{display:none;}
+
+#message{
+text-align:left;
+line-height:1.7;
+margin-top:20px;
+}
+
+.slideshow{
+max-width:350px;
+margin:auto;
+margin-bottom:20px;
+}
+
+.slideshow img{
+width:100%;
+border-radius:12px;
+}
+
+/* confetti */
+.confetti{
+position:fixed;
+width:10px;
+height:10px;
+top:-10px;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(100vh) rotate(720deg);
+}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- PASSWORD PAGE -->
+<div id="login">
+<h2>🔒 Secret Birthday Page</h2>
+<input type="password" id="password" placeholder="Enter password">
+<br><br>
+<button onclick="checkPassword()">Enter</button>
+</div>
+
+<!-- GIFT BUTTON -->
+<div id="giftButton">
+<h2>🎁 A surprise is waiting for you</h2>
+<button onclick="openGift()">Open Your Gift</button>
+</div>
+
+<!-- SURPRISE PAGE -->
+<div id="giftPage">
+
+<h1>🎉 Happy 19th Birthday Salina Nathan 🎂</h1>
+
+<div class="slideshow">
+<img id="slide" src="photo1.jpg">
+</div>
+
+<p><b>From Kruthika ❤️</b></p>
+
+<div id="message">
+
+<p>
+happy 19th bday to my bestiee 🎉 idek where to even start fr because theres so much i wanna say but first of all im really grateful that life somehow made our paths cross back in intermediate yk its kinda funny because we werent even in the same class but somehow we still met and that one random meeting turned into such a beautiful friendship like fr sometimes life just randomly connects people and it ended up being one of the best things for me idek how it all happened but im really glad it did because you became one of the most real and important people in my life the kind of friend who made even the most normal boring days feel fun the kind of person i could talk to about literally anything without feeling judged and the kind of person who just understood me in a way not many people do i still remember those intermediate days the random conversations the laughs the small moments that didnt feel like a big deal back then but now when i think about them they feel really special and meaningful because those moments are what built our friendship and created so many memories that ill always carry with me
+</p>
+
+<p>
+even now life has taken us to different colleges and we are both busy with our own degree stuff and trying to figure life out but somehow the bond still feels the same yk distance didnt really change the way i see our friendship even if we dont talk everyday like we used to sometimes days or weeks pass because life gets busy but deep inside nothing really changed for me i still care about you a lot and i still love you as my best friend fr some friendships arent about talking all the time theyre about knowing that the person still matters no matter how much time passes and thats exactly how i feel about you
+</p>
+
+<p>
+also i really wanna say thank you for always having my back fr like there were so many times when you supported me listened to me or just stayed by my side when i needed someone and even if i didnt always say it properly i truly appreciated it you were one of the few people who stayed real with me and that means more than you probably know and i also wanna say sorry if i ever hurt you sometimes or said or did things that made you feel bad it was never my intention fr and if i could undo those moments i would because our friendship means a lot to me and the last thing id ever want is to hurt someone who has always been there for me
+</p>
+
+<p>
+seeing you now chasing your goals growing as a person and living your own life honestly makes me really proud like fr it makes me happy to see you doing your thing and becoming the person youre meant to be and i hope this year brings you so many good things amazing opportunities success happiness peace and all the little moments that make life feel worth it you deserve good people good memories and all the wins coming your way
+</p>
+
+<p>
+no matter where life takes us or how different our paths become i just want you to know that meeting you will always be one of the most beautiful things that happened in my life and our intermediate memories will always have a special place in my heart and even if we dont talk everyday or see each other often youll always have a place in my life and ill always be rooting for you from wherever i am
+</p>
+
+<p>
+so once again happy 19th bday bestie 🥳 hope this year is full of good vibes big dreams coming true random fun moments lots of laughter and main character energy fr enjoy your day you deserve it and jus know if you ever need anything or wanna talk im always here so lmk anytime.
+</p>
+
+<p><b>— Kruthika ❤️</b></p>
+
+</div>
+
+</div>
+</div>
+
+<!-- MUSIC -->
+<audio id="music" src="birthday.mp3.mp3" loop></audio>
+
+<script>
+
+function checkPassword(){
+let password=document.getElementById("password").value;
+
+if(password==="birthday19"){
+document.getElementById("login").style.display="none";
+document.getElementById("giftButton").style.display="block";
+}else{
+alert("Wrong password");
+}
+}
+
+function openGift(){
+document.getElementById("giftButton").style.display="none";
+document.getElementById("giftPage").style.display="block";
+document.getElementById("music").play();
+startConfetti();
+startSlideshow();
+}
+
+/* slideshow */
+let photos=["photo1.jpg.jpeg","photo2.jpg.jpeg","photo3.jpg.jpeg","photo4.jpg.jpeg"];
+let i=0;
+
+function startSlideshow(){
+setInterval(function(){
+i++;
+if(i>=photos.length){i=0;}
+document.getElementById("slide").src=photos[i];
+},3000);
+}
+
+/* confetti */
+function startConfetti(){
+for(let i=0;i<120;i++){
+let confetti=document.createElement("div");
+confetti.className="confetti";
+confetti.style.left=Math.random()*100+"vw";
+confetti.style.backgroundColor=
+["red","blue","yellow","pink","purple","orange"][Math.floor(Math.random()*6)];
+confetti.style.animationDuration=(Math.random()*3+2)+"s";
+document.body.appendChild(confetti);
+}
+}
+
+</script>
+
+</body>
+</html>
